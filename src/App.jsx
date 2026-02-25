@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './assets/board.css'
 import './assets/card.css'
-
+import pokedex from "./utils/data.js";
 
 function App() {
 
@@ -9,16 +9,15 @@ function App() {
     <>
      <h1>Test your memory</h1>
      <div className="board">
-      <Card pokemonName="charizard"/>
-      <Card pokemonName="pikachu"/>
-      <Card pokemonName="arceus"/>
+      <Card pokemonName="Charizard"/>
+      <Card pokemonName="Pikachu"/>
+      <Card pokemonName="Arceus"/>
       <Card pokemonName="Yveltal"/>
       <Card pokemonName="Meowscarada"/>
       <Card pokemonName="Hoopa"/>
       <Card pokemonName="Manaphy"/>
       <Card pokemonName="Pachirisu"/>
       <Card pokemonName="Spheal"/>
-      <Card pokemonName="Gible"/>
       <Card pokemonName="Piplup"/>
       <Card pokemonName="Jigglypuff"/>
       <Card pokemonName="Togepi"/>
@@ -53,9 +52,24 @@ function Card({pokemonName}) {
     <>
       <div className="card">
         <img src={pokemonImage} alt={pokemonName} />
+        <p>{pokemonName}</p>
       </div>
     </>
   )
 }
 
 export default App
+
+
+// How will the card know if it has been clicked thus far?
+  // You need to pass down the ID, 
+  // You need to store all the clicked cards in array
+  // Each time a card is click, map down the array and find out if it is there
+
+  // Another approach
+  // Pass an "isChosen" flag on each card with a bolean value, initialize with false
+  // if the card has been clicked, isChosen is set to true,
+  // so if (isChosen) then Game Over
+
+    // Problem:
+    // How will the parent container "App" know that the card has been clicked? How do you pass the data upwards?
