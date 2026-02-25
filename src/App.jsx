@@ -4,35 +4,29 @@ import './assets/card.css'
 import pokedex from "./utils/data.js";
 
 function App() {
+  const [selected, setSelected] = useState([])
+
+  function isClicked (pokemon) {
+    const nextSelected = [...selected.slice(0,0), pokemon, ...selected.slice(0)]
+    setSelected(nextSelected)
+    console.log(selected);
+    
+  }
 
   return (
     <>
      <h1>Test your memory</h1>
      <div className="board">
-      <Card pokemonName="Charizard"/>
-      <Card pokemonName="Pikachu"/>
-      <Card pokemonName="Arceus"/>
-      <Card pokemonName="Yveltal"/>
-      <Card pokemonName="Meowscarada"/>
-      <Card pokemonName="Hoopa"/>
-      <Card pokemonName="Manaphy"/>
-      <Card pokemonName="Pachirisu"/>
-      <Card pokemonName="Spheal"/>
-      <Card pokemonName="Piplup"/>
-      <Card pokemonName="Jigglypuff"/>
-      <Card pokemonName="Togepi"/>
-      <Card pokemonName="Gible"/>
-      <Card pokemonName="Wooper"/>
-      <Card pokemonName="Mew"/>
-      <Card pokemonName="Eevee"/>
-      <Card pokemonName="Tepig"/>
+      {
+        pokedex.map(pokemon => <Card pokemonName={pokemon} key={pokemon} onClick={() => isClicked(pokemon)}/>)
+      }
      </div>
     </>
   )
 }
 
 
-function Card({pokemonName}) {
+function Card({pokemonName, onClick}) {
   const [pokemonImage, setPokemonImage] = useState(null)
 
   useEffect(() => {
@@ -50,7 +44,7 @@ function Card({pokemonName}) {
 
   return (
     <>
-      <div className="card">
+      <div className="card" onClick={onClick}>
         <img src={pokemonImage} alt={pokemonName} />
         <p>{pokemonName}</p>
       </div>

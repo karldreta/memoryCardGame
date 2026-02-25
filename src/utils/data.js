@@ -1,6 +1,6 @@
 const pokedex = [
-    "Charizard",
     "Pikachu",
+    "Charizard",
     "Arceus",
     "Yveltal",
     "Meowscarada",
