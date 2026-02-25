@@ -1,12 +1,45 @@
-// import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 
 function App() {
-  // const [count, setCount] = useState(0)
 
   return (
     <>
-     <h1>Hello World!</h1>
+     <h1>Test your memory</h1>
+     <div className="board">
+      <Card pokemonName="charizard" />
+      <Card pokemonName="pikachu"/>
+      <Card pokemonName="arceus"/>
+      <Card pokemonName="Yveltal"/>
+      <Card pokemonName="Meowscarada"/>
+      <Card pokemonName="Hoopa"/>
+
+
+     </div>
+    </>
+  )
+}
+
+
+function Card({pokemonName}) {
+  const [pokemonImage, setPokemonImage] = useState(null)
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName}/`);
+      
+      const data = await response.json()
+      const imageURL = data.sprites.front_default;
+      setPokemonImage(imageURL)
+    };
+      fetchData();
+  }, [pokemonName]);
+
+  return (
+    <>
+      <div className="card">
+        <img src={pokemonImage} alt={pokemonName} />
+      </div>
     </>
   )
 }
