@@ -25,7 +25,7 @@ function App() {
   function shuffle(array) {
     const newArray = [...array]
     newArray.sort(() => Math.random() - 0.5).reverse();
-    console.log(newArray);
+    // console.log(newArray);
     
     setShuffledPokedex(newArray);
   }
@@ -55,7 +55,7 @@ function Card({pokemonId, onClick}) {
       // console.log(data);
       
       const imageURL = data.sprites.front_default;
-      const name = data.name;
+      const name = data.species.name;
       const capitalizedName = name.charAt(0).toUpperCase() + name.slice(1);
       
       setPokemonImage(imageURL)
