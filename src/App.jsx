@@ -6,15 +6,15 @@ import pokedex from "./utils/data.js";
 function App() {
   const [selected, setSelected] = useState([]);
   const [shuffledPokedex, setShuffledPokedex] = useState([...pokedex]);
+  const [gameOver, setGameOver] = useState(false)
 
   function isClicked (pokemon) {
     const nextSelected = [...selected.slice(0,0), pokemon, ...selected.slice(0)]
     const clearArray = [];
 
     if (selected.includes(pokemon)) {
-      console.log(pokemon + " is here.");
+      setGameOver(true)
       setSelected(clearArray)
-
       return
     } else {
       setSelected(nextSelected)
@@ -24,19 +24,23 @@ function App() {
 
   function shuffle(array) {
     const newArray = [...array]
-    newArray.sort(() => Math.random() - 0.5).reverse();
-    // console.log(newArray);
-    
+    newArray.sort(() => Math.random() - 0.5).reverse();    
     setShuffledPokedex(newArray);
   }
 
   return (
     <>
      <h1>Test your memory</h1>
-     <div className="board">
+     <div className="board" >
       {
         shuffledPokedex.map(id => <Card pokemonId={id} key={id} onClick={() => isClicked(id)}/>)
       }
+     </div>
+     <div className={gameOver ? "modal show" : "modal"}>
+      <div className='gameOver'>
+        <h2>Game Over</h2>
+        <button>Restart</button>
+      </div>
      </div>
     </>
   )
@@ -56,10 +60,13 @@ function Card({pokemonId, onClick}) {
       
       const imageURL = data.sprites.front_default;
       const name = data.species.name;
-      const capitalizedName = name.charAt(0).toUpperCase() + name.slice(1);
-      
+      const formattedName = name
+      .replaceAll("-", " ")
+      .split(" ")
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");      
       setPokemonImage(imageURL)
-      setPokemonName(capitalizedName)
+      setPokemonName(formattedName)
     };
       fetchData();
   }, [pokemonId]);

@@ -10,9 +10,9 @@ function generateUniqueRandomIds() {
     (_, i) => i + min
   );
 
-  console.log(fullRange);
+  // console.log(fullRange);
   
-  
+
   for (let i = fullRange.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [fullRange[i], fullRange[j]] = [fullRange[j], fullRange[i]];

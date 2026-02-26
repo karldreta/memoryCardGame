@@ -7,6 +7,11 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --pokemon-blue: #3b4cca;
+  --pokemon-yellow: #ffde00;
+  --pokemon-yellow-backdrop: #b3a125;
+  --pokemon-text-color: #f0f0f8;
 }
 
 /* a {
@@ -19,11 +24,13 @@ a:hover {
 } */
 
 body {
+  position: relative;
   margin: 0;
   display: flex;
   min-width: 320px;
   min-height: 100vh;
   flex-direction: column;
+  justify-content: center;
 }
 
 h1 {
