@@ -8,9 +8,16 @@ function App() {
 
   function isClicked (pokemon) {
     const nextSelected = [...selected.slice(0,0), pokemon, ...selected.slice(0)]
-    setSelected(nextSelected)
-    console.log(selected);
-    
+    const clearArray = [];
+
+    if (selected.includes(pokemon)) {
+      console.log(pokemon + " is here.");
+      setSelected(clearArray)
+      return
+    } else {
+      setSelected(nextSelected)
+      console.log(selected);
+    }
   }
 
   return (
