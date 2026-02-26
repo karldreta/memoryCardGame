@@ -4,7 +4,8 @@ import './assets/card.css'
 import pokedex from "./utils/data.js";
 
 function App() {
-  const [selected, setSelected] = useState([])
+  const [selected, setSelected] = useState([]);
+  const [shuffledPokedex, setShuffledPokedex] = useState([...pokedex]);
 
   function isClicked (pokemon) {
     const nextSelected = [...selected.slice(0,0), pokemon, ...selected.slice(0)]
@@ -13,11 +14,20 @@ function App() {
     if (selected.includes(pokemon)) {
       console.log(pokemon + " is here.");
       setSelected(clearArray)
+
       return
     } else {
       setSelected(nextSelected)
-      console.log(selected);
+      shuffle(shuffledPokedex)
     }
+  }
+
+  function shuffle(array) {
+    const newArray = [...array]
+    newArray.sort(() => Math.random() - 0.5).reverse();
+    console.log(newArray);
+    
+    setShuffledPokedex(newArray);
   }
 
   return (
@@ -25,7 +35,7 @@ function App() {
      <h1>Test your memory</h1>
      <div className="board">
       {
-        pokedex.map(pokemon => <Card pokemonName={pokemon} key={pokemon} onClick={() => isClicked(pokemon)}/>)
+        shuffledPokedex.map(pokemon => <Card pokemonName={pokemon} key={pokemon} onClick={() => isClicked(pokemon)}/>)
       }
      </div>
     </>
