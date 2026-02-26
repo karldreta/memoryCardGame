@@ -15,7 +15,12 @@ const pokedex = [
     "Wooper",
     "Mew",
     "Eevee",
-    "Tepig"
+    "Tepig",
+    "35",
+    "5",
+    "500",
   ];
+
+
 
 export default pokedex

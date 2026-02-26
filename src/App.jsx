@@ -35,7 +35,7 @@ function App() {
      <h1>Test your memory</h1>
      <div className="board">
       {
-        shuffledPokedex.map(pokemon => <Card pokemonName={pokemon} key={pokemon} onClick={() => isClicked(pokemon)}/>)
+        shuffledPokedex.map(id => <Card pokemonId={id} key={id} onClick={() => isClicked(id)}/>)
       }
      </div>
     </>
@@ -43,21 +43,26 @@ function App() {
 }
 
 
-function Card({pokemonName, onClick}) {
+function Card({pokemonId, onClick}) {
   const [pokemonImage, setPokemonImage] = useState(null)
+  const [pokemonName, setPokemonName] = useState(null)
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName}/`);
+      const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonId}/`);
       
       const data = await response.json()
       // console.log(data);
       
       const imageURL = data.sprites.front_default;
+      const name = data.name;
+      const capitalizedName = name.charAt(0).toUpperCase() + name.slice(1);
+      
       setPokemonImage(imageURL)
+      setPokemonName(capitalizedName)
     };
       fetchData();
-  }, [pokemonName]);
+  }, [pokemonId]);
 
   return (
     <>
