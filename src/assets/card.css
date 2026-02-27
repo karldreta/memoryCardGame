@@ -3,8 +3,8 @@
     border: 1px solid blue;
     display: flex;
     flex-direction: column;
-    width: 150px;
-    height: 210px;
+    width: 140px;
+    height: 200px;
     padding: 15px;
     cursor: pointer;
 }

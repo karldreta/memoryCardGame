@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect} from 'react'
 import './assets/board.css'
 import './assets/card.css'
 import pokedex from "./utils/data.js";
@@ -7,18 +7,24 @@ function App() {
   const [selected, setSelected] = useState([]);
   const [shuffledPokedex, setShuffledPokedex] = useState([...pokedex]);
   const [gameOver, setGameOver] = useState(false)
+  const [score, setScore] = useState(0);
+  const [bestScore, setBestScore] = useState(0)
 
   function isClicked (pokemon) {
     const nextSelected = [...selected.slice(0,0), pokemon, ...selected.slice(0)]
     const clearArray = [];
 
     if (selected.includes(pokemon)) {
+      if (bestScore < score) setBestScore(score)
+      setScore(0)
       setGameOver(true)
       setSelected(clearArray)
-      return
-    } else {
-      setSelected(nextSelected)
-      shuffle(shuffledPokedex)
+    } 
+    else {
+      setSelected(nextSelected);
+      setScore(score => score + 1)
+      // console.log(bestScore);
+      shuffle(shuffledPokedex);
     }
   }
 
@@ -31,6 +37,10 @@ function App() {
   return (
     <>
      <h1>Test your memory</h1>
+      <div className='scoreBoard'>
+        <h2>Best Score: {bestScore}</h2>
+        <h4>Score: {score}</h4>
+      </div>
      <div className="board" >
       {
         shuffledPokedex.map(id => <Card pokemonId={id} key={id} onClick={() => isClicked(id)}/>)
@@ -38,8 +48,9 @@ function App() {
      </div>
      <div className={gameOver ? "modal show" : "modal"}>
       <div className='gameOver'>
-        <h2>Game Over</h2>
-        <button>Restart</button>
+        <h3>Game Over</h3>
+        <button onClick={() => window.location.reload()}>Restart Game</button>
+        <button onClick={() => setGameOver(false)}>Replay</button>
       </div>
      </div>
     </>
@@ -96,3 +107,9 @@ export default App
 
     // Problem:
     // How will the parent container "App" know that the card has been clicked? How do you pass the data upwards?
+
+
+
+
+// For the Score board =>
+  // You can simply keep track of each click before setGameOver is called.

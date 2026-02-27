@@ -3,7 +3,7 @@ let pokedex = generateUniqueRandomIds();
 function generateUniqueRandomIds() {
   const min = 1;
   const max = 1025;
-  const total = 21;
+  const total = 18;
 
   const fullRange = Array.from(
     { length: max - min + 1 },
