@@ -43,12 +43,49 @@
 
 .gameOver {
     display: flex;
+    box-sizing: border-box;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 20px 50px;
+    border-radius: 5px;
     border: 5px solid var(--pokemon-yellow);
     box-shadow: 5px 5px var(--pokemon-yellow-backdrop);
-    padding: 20px 50px;
     background-color: var(--pokemon-blue);
     color: var(--pokemon-text-color);
+}
+
+.gameOver:hover {
+    cursor: default;
+}
+
+.gameOver h3 {
+    font-size: 26px;
+}
+
+
+.gameOver .btnContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.gameOver .btnContainer button {
+    border: 3px solid;
+    border-radius: 2px;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px;
+    border-color: var(--pokemon-yellow);
+    color: var(--pokemon-blue);
+}
+
+.gameOver .btnContainer button:hover {
+    cursor: pointer;
+    box-shadow: 3px 3px var(--pokemon-yellow-backdrop);
+    color: var(--pokemon-orange);    
+}
+
+.gameOver .btnContainer button:last-child:hover {
+        color: var(--pokemon-crimson);
 }

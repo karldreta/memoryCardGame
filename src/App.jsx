@@ -49,8 +49,10 @@ function App() {
      <div className={gameOver ? "modal show" : "modal"}>
       <div className='gameOver'>
         <h3>Game Over</h3>
-        <button onClick={() => window.location.reload()}>Restart Game</button>
+        <div className="btnContainer">
         <button onClick={() => setGameOver(false)}>Replay</button>
+        <button onClick={() => window.location.reload()}>Restart Game</button>
+        </div>
       </div>
      </div>
     </>
