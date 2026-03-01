@@ -6,13 +6,13 @@ import pokedex from "./utils/data.js";
 function App() {
   const [selected, setSelected] = useState([]);
   const [shuffledPokedex, setShuffledPokedex] = useState([...pokedex]);
-  const [gameOver, setGameOver] = useState(false)
+  const [gameOver, setGameOver] = useState(false);
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(0)
 
   function isClicked (pokemon) {
     const nextSelected = [...selected.slice(0,0), pokemon, ...selected.slice(0)]
-    const clearArray = [];
+    const clearArray = [];    
 
     if (selected.includes(pokemon)) {
       if (bestScore < score) setBestScore(score)
@@ -94,6 +94,10 @@ function Card({pokemonId, onClick}) {
   )
 }
 
+// function GameOver/Congratulations () {
+  
+// }
+
 export default App
 
 
@@ -115,3 +119,7 @@ export default App
 
 // For the Score board =>
   // You can simply keep track of each click before setGameOver is called.
+
+// What if the user ultimately finds all the pokemons? => create congratulations function
+  // If score equals to pokedex.length => congratulationsModal.show!
+  // pokedex.length === selected.length
